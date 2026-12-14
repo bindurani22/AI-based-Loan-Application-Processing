@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 
 from mock_services.loan_service.router import router as loan_router
+from mock_services.document_service.router import router as document_router
+
 
 app = FastAPI(
     title="Mock Banking Services",
@@ -9,6 +11,8 @@ app = FastAPI(
 )
 
 app.include_router(loan_router)
+app.include_router(document_router)
+
 
 
 @app.get("/health")

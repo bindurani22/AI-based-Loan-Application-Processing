@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 
-from mock_services.schemas.loan import(
+from mock_services.loan_service.schemas import(
     LoanApplicationResponse,
     LoanApplicationStatusUpdate,
     LoanApplicationStatusResponse,
