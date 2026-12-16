@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from mock_services.database.base import Base
 
 class LoanApplication(Base):    
-    __table__ = "loan_applications"
+    __tablename__ = "loan_applications"
 
     application_id : Mapped[str] = mapped_column(
         String(50),
@@ -34,7 +34,7 @@ class LoanApplication(Base):
         nullable=False,
     )
 
-    updated_at = Mapped[datetime] = mapped_column(
+    updated_at :  Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),

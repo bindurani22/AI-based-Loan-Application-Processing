@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from mock_services.database.base import Base
 
 class LoanProduct(Base):
-    __table__ = "loan_products"
+    __tablename__ = "loan_products"
 
     loan_id : Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), 

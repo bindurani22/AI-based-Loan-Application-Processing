@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from mock_services.database.base import Base
 
 class SubmittedDocument(Base):
-    __table__ = "submitted_documents"
+    __tablename__ = "submitted_documents"
 
     document_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), 

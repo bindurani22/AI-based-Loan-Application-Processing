@@ -7,12 +7,12 @@ from sqlalchemy.orm import Mapped, mapped_column
 from mock_services.database.base import Base
 
 class DocumentRequirement(Base):
-    __table__ = "document_requirements"
+    __tablename__ = "document_requirements"
 
     __table_args__ = (
         UniqueConstraint(
             "loan_id", 
-            "document_id", 
+            "document_type", 
             name="uq_document_requirements_loan_document",
         ),
     )

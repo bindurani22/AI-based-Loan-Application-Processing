@@ -1,4 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
+from fastapi import Depends
+from sqlalchemy.orm import Session
 
 from mock_services.loan_service.schemas import(
     LoanApplicationResponse,
@@ -7,6 +9,7 @@ from mock_services.loan_service.schemas import(
 )
 
 from mock_services.loan_service import repository
+from mock_services.database.dependencies import get_db
 
 router = APIRouter(
     prefix = "/applications",
@@ -19,13 +22,16 @@ router = APIRouter(
 )
 
 @router.get(
-    "/{application_id}",
+    "/applications/{application_id}",
     response_model=LoanApplicationResponse,
     status_code=status.HTTP_200_OK,
 )
-async def get_loan_application(application_id: str):
+async def get_loan_application(
+            application_id: str,
+            db: Session = Depends(get_db),
+    ):
 
-    application = repository.get_application(application_id)
+    application = repository.get_application(db, application_id)
 
     if application is None:
         raise HTTPException(
@@ -43,9 +49,11 @@ async def get_loan_application(application_id: str):
 async def update_application_status(
         application_id: str, 
         request: LoanApplicationStatusUpdate,
+        db: Session = Depends(get_db)
         ):
 
     application = repository.update_application_status(
+        db,
         application_id, 
         request.application_status,
     )

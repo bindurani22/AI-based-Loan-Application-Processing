@@ -14,14 +14,14 @@ from sqlalchemy.orm import Mapped, mapped_column
 from mock_services.database.base import Base
 
 class DocumentCheckCycle(Base):
-    __table__ = "document_check_cycles"
+    __tablename__ = "document_check_cycles"
 
     __table_args__ = (
         UniqueConstraint(
             "application_id",
             "cycle_version",
             name="uq_document_check_cycles_application_version",
-        )
+        ),
     )
 
     cycle_id: Mapped[uuid.UUID] = mapped_column(
@@ -35,7 +35,7 @@ class DocumentCheckCycle(Base):
         nullable=False,
     )
 
-    ycle_version: Mapped[int] = mapped_column(
+    cycle_version: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
     )
