@@ -1,4 +1,8 @@
 from fastapi import APIRouter, HTTPException, status
+from fastapi import Depends
+from sqlalchemy.orm import Session
+
+from mock_services.database.dependencies import get_db
 
 from mock_services.notification_service import repository
 from mock_services.notification_service.schemas import(
@@ -18,10 +22,12 @@ router = APIRouter(
     summary = "Send a notification",
 )
 async def send_notification(
-    notification: NotificationRequest
+    notification_data: NotificationRequest,
+    db: Session = Depends(get_db),
 ):
     result = repository.send_notification(
-        notification.model_dump()
+        db,
+        notification_data.model_dump()
     )
     return result
 
