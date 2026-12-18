@@ -22,7 +22,7 @@ router = APIRouter(
 )
 
 @router.get(
-    "/applications/{application_id}",
+    "/{application_id}",
     response_model=LoanApplicationResponse,
     status_code=status.HTTP_200_OK,
 )
