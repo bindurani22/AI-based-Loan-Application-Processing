@@ -3,7 +3,7 @@ from typing import TypedDict, Literal
 
 class ApplicationDetails(TypedDict):
     customer_id: str
-    loan_type: str
+    loan_id: str
     application_status: str
 
 class DocumentCheck(TypedDict):

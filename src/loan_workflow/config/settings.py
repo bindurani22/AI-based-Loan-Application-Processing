@@ -14,7 +14,8 @@ class Settings(BaseSettings):
     ollama_model: str = "llama2:latest"
     ollama_temperature: float = 0.0
     ollama_max_tokens: int = 2048
-    
+
+    mock_service_base_url: str = "http://localhost:8001"
 
     model_config = SettingsConfigDict(
         env_file=".env",
