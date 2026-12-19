@@ -51,6 +51,7 @@ class LoanApplicationState(TypedDict):
 
     # 3. Verification context
     document_checks: list[DocumentCheck]
+    pending_documents: list[str]
     missing_documents: list[str]
     invalid_documents: list[str]
 
