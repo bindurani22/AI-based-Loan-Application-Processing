@@ -1,0 +1,54 @@
+from sqlalchemy import func, select
+
+from mock_services.database.connection import SessionLocal
+from mock_services.workflow.models.document_check_cycle import DocumentCheckCycle
+import mock_services.loan_service.models.loan_application
+
+from loan_workflow.models.state import LoanApplicationState
+
+def create_document_check_cycle(state: LoanApplicationState) -> dict:
+
+    application_id = state["application_id"]
+
+    thread_id = f"loan-app-{application_id}"
+
+    db = SessionLocal()
+
+    try:
+        # Find the latest cycle version for this application
+        latest_version = db.scalar(
+            select(func.max(DocumentCheckCycle.cycle_version))
+            .where(
+                DocumentCheckCycle.application_id == application_id
+            )
+        )
+
+        cycle_version = (latest_version or 0) + 1
+        cycle = DocumentCheckCycle(
+            application_id=application_id,
+            cycle_version=cycle_version,
+            thread_id=thread_id,
+            cycle_status="IN_PROGRESS",
+            missing_documents=[],
+            invalid_documents=[],
+        )
+
+        db.add(cycle)
+        db.commit()
+        db.refresh(cycle)
+        return {
+            "cycle_id": str(cycle.cycle_id),
+            "cycle_version": cycle.cycle_version,
+            "error": None,
+        }
+
+    except Exception as exc:
+        db.rollback()
+
+        return {
+            "workflow_status": "CYCLE_CREATION_FAILED",
+            "error": str(exc),
+        }
+
+    finally:
+        db.close()
