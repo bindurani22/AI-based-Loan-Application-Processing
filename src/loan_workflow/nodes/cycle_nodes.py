@@ -52,3 +52,45 @@ def create_document_check_cycle(state: LoanApplicationState) -> dict:
 
     finally:
         db.close()
+
+
+def update_document_check_cycle(state: LoanApplicationState) -> dict:
+
+    db = SessionLocal()
+
+    try:
+        cycle = db.get(
+            DocumentCheckCycle,
+            state["cycle_id"],
+        )
+
+        if cycle is None:
+            return {
+                "workflow_status": "CYCLE_NOT_FOUND",
+                "error": f"Document check cycle {state['cycle_id']} was not found.",
+            }
+
+        cycle.missing_documents = state["missing_documents"]
+        cycle.invalid_documents = state["invalid_documents"]
+
+        if state["workflow_status"] == "DOCUMENTS_COMPLETE":
+            cycle.cycle_status = "COMPLETED"
+        else:
+            cycle.cycle_status = "PENDING_DOCUMENTS"
+
+        db.commit()
+
+        return {
+            "error": None,
+        }
+
+    except Exception as exc:
+        db.rollback()
+
+        return {
+            "workflow_status": "CYCLE_UPDATE_FAILED",
+            "error": str(exc),
+        }
+
+    finally:
+        db.close()
