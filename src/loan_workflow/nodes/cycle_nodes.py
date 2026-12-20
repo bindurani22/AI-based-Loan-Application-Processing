@@ -1,4 +1,5 @@
 from sqlalchemy import func, select
+from datetime import datetime, timezone
 
 from mock_services.database.connection import SessionLocal
 from mock_services.workflow.models.document_check_cycle import DocumentCheckCycle
@@ -94,3 +95,53 @@ def update_document_check_cycle(state: LoanApplicationState) -> dict:
 
     finally:
         db.close()
+
+def update_cycle_after_approval(state: LoanApplicationState) -> dict:
+
+    db = SessionLocal()
+
+    try:
+        cycle = db.get(
+            DocumentCheckCycle,
+            state["cycle_id"],
+        )
+
+        if cycle is None:
+            return {
+                "workflow_status": "CYCLE_NOT_FOUND",
+                "error": f"Document check cycle {state['cycle_id']} was not found.",
+            }
+
+        decision = state["approval_details"]["approval_status"]
+       # print("decision",decision)
+        if decision == "APPROVED":            
+            cycle.cycle_status = "FOLLOWUP_APPROVED"
+        #    print("cycle_status",cycle.cycle_status)
+
+        elif decision == "REJECTED":
+            cycle.cycle_status = "REJECTED"
+
+            # Rejected cycles are complete
+            cycle.completed_at = datetime.now(timezone.utc)
+
+        else:
+            return {
+                "workflow_status": "INVALID_APPROVAL_DECISION",
+                "error": f"Unexpected approval decision: {decision}",
+            }
+
+        db.commit()
+
+        return {"error": None}
+    
+    except Exception as exc:
+        db.rollback()
+
+        return {
+            "workflow_status": "CYCLE_UPDATE_FAILED",
+            "error": str(exc),
+        }
+
+    finally:
+        db.close()
+
