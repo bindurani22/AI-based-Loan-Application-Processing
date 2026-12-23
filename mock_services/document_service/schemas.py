@@ -15,7 +15,7 @@ class SubmittedDocumentResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     
     document_id: UUID
-    application_id: UUID
+    application_id: str
     document_reference: str
     document_type: str
     verification_status: str

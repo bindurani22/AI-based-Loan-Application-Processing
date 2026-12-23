@@ -1,4 +1,4 @@
-from loan_workflow.nodes.verification_nodes import verify_documents
+from loan_workflow.nodes.verification_nodes_6 import verify_documents
 
 # Test 1: LA-1001 - Missing salary slips and pending bank statements
 state = {

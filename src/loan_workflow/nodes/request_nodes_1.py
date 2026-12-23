@@ -11,7 +11,7 @@ class RequestUnderstanding(BaseModel):
         description = "The intent of the user's request"
     )
 
-def understand_request(state: LoanApplicationState) -> str:
+def understand_request(state: LoanApplicationState) -> dict:
 
     llm = get_llm()
 
@@ -52,7 +52,11 @@ def understand_request(state: LoanApplicationState) -> str:
 
     result = chain.invoke({
         "request": state.get("request", "")})
+    
+    #print("result.intent", result.intent)
     return {
+      
+
         "request_intent": result.intent
     }
 

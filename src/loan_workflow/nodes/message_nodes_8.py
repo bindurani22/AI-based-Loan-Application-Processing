@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from loan_workflow.models.state import LoanApplicationState
 from loan_workflow.services.ollama_services import get_llm
 
-def draft_folllowup(state: LoanApplicationState) -> dict:
+def draft_followup(state: LoanApplicationState) -> dict:
 
     prompt = ChatPromptTemplate.from_messages([
         (

@@ -10,12 +10,14 @@ def validate_request(state: LoanApplicationState) -> dict:
         }
 
     request = state["request"]
+    #print("In validate_request, validating request:: ", request)
 
     match = re.search(
         r"\bLA-\d+\b",
         request,
         re.IGNORECASE
     )
+    #print("In validate_request, matching request:: ", match)
 
     if not match:
         return {

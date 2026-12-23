@@ -9,3 +9,4 @@ psycopg[binary]>=3.2
 langgraph
 langchain
 langchain-ollama
+grandalf

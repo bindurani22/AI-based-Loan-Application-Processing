@@ -59,6 +59,8 @@ def retrieve_submitted_documents(state: LoanApplicationState) -> dict:
 
         documents = response.json()
 
+        print("in submitted docs::", documents)
+
         submitted_documents = []
         document_checks = []
 
@@ -75,8 +77,10 @@ def retrieve_submitted_documents(state: LoanApplicationState) -> dict:
                 "remarks": document.get("remarks", ""),
             })
 
-            #print("Submitted Documents:",submitted_documents)
-            #print("Document Checks:",document_checks)
+        # print("-----In retrieve_submitted_documents--------")
+        # print("Submitted Documents:",submitted_documents)
+        # print("Document Checks:",document_checks)
+        # print("-----Exiting retrieve_submitted_documents--------")
 
         return {
             "submitted_documents": submitted_documents,

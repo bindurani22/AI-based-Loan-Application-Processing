@@ -1,4 +1,4 @@
-from loan_workflow.nodes.notification_nodes import send_notification
+from loan_workflow.nodes.notification_nodes_11 import send_notification
 
 state = {
     "application_id": "00000000-0000-0000-0000-000000001002",

@@ -1,4 +1,4 @@
-from loan_workflow.nodes.cycle_nodes import (
+from loan_workflow.nodes.cycle_nodes_4 import (
    update_document_check_cycle, 
    create_document_check_cycle,
    update_cycle_after_approval

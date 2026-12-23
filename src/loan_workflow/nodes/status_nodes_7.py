@@ -1,20 +1,37 @@
+
 import httpx
 
 from loan_workflow.models.state import LoanApplicationState
 from loan_workflow.config.settings import settings
 
+
 def update_application_status(state: LoanApplicationState) -> dict:
 
-    if state["notification_details"]["notification_status"] != "SENT":
+    current_workflow_status = state["workflow_status"]
+
+    # Determine the target status
+    if current_workflow_status == "DOCUMENTS_COMPLETE":
+        target_status = "READY_FOR_REVIEW"
+
+    elif current_workflow_status == "NOTIFICATION_SENT":
+        if state["notification_details"]["notification_status"] != "SENT":
+            return {
+                "workflow_status": "STATUS_UPDATE_BLOCKED",
+                "error": "Notification was not sent successfully.",
+            }
+
+        target_status = "PENDING_DOCUMENTS"
+
+    else:
         return {
             "workflow_status": "STATUS_UPDATE_BLOCKED",
-            "error": "Application status cannot be updated because notification was not sent successfully.",
+            "error": f"Unexpected workflow status: {current_workflow_status}",
         }
 
     application_id = state["application_id"]
 
     payload = {
-        "application_status": "PENDING_DOCUMENTS"
+        "application_status": target_status
     }
 
     url = (
@@ -23,9 +40,13 @@ def update_application_status(state: LoanApplicationState) -> dict:
     )
 
     try:
-        response = httpx.patch(url, json=payload,timeout=10,)
-        response.raise_for_status()
+        response = httpx.patch(
+            url,
+            json=payload,
+            timeout=10,
+        )
 
+        response.raise_for_status()
         result = response.json()
 
         return {

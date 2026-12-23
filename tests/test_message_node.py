@@ -1,4 +1,4 @@
-from loan_workflow.nodes.message_nodes import draft_folllowup
+from loan_workflow.nodes.message_nodes_8 import draft_folllowup
 
 state = {
     "application_id": "LA-1001",

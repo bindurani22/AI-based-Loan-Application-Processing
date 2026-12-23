@@ -3,7 +3,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 
 from loan_workflow.models.state import LoanApplicationState
-from loan_workflow.nodes.approval_nodes import human_approval, record_approval_decision
+from loan_workflow.nodes.approval_nodes_9 import human_approval, record_approval_decision
 
 def test_human_approval():
 

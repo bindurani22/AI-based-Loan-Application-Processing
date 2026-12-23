@@ -1,5 +1,5 @@
 
-from loan_workflow.nodes.status_nodes import update_application_status
+from loan_workflow.nodes.status_nodes_7 import update_application_status
 
 
 state = {

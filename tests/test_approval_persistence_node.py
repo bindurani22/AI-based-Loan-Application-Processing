@@ -1,4 +1,4 @@
-from loan_workflow.nodes.approval_persistence_nodes import persist_approval_decision
+from loan_workflow.nodes.approval_persistence_nodes_10 import persist_approval_decision
 
 state = {
     "application_id": "00000000-0000-0000-0000-000000001002",

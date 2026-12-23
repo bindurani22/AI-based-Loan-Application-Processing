@@ -1,4 +1,4 @@
-from loan_workflow.nodes.validation_nodes import validate_request
+from loan_workflow.nodes.validation_nodes_2 import validate_request
 
 state = {
     "request": "Please check the documents for loan application LA-1001",
