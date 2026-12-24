@@ -27,7 +27,7 @@ from loan_workflow.graph.routing import (
 
 
 
-def build_workflow():
+def build_workflow(checkpointer=None):
     builder = StateGraph(LoanApplicationState)
     # Add graph nodes
     builder.add_node("understand_request_1", understand_request)
@@ -127,7 +127,7 @@ def build_workflow():
     builder.add_conditional_edges(
         "update_cycle_after_approval_14",
         lambda state: (
-            "send_notification_15"
+            "send_notification"
             if state["approval_details"]["approval_status"] == "APPROVED"
             else "record_rejection_17"
         ),
@@ -153,6 +153,6 @@ def build_workflow():
     builder.add_edge("record_rejection_17", END)
    
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 

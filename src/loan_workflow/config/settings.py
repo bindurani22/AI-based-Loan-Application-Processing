@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict  
-
+from sqlalchemy.engine import URL
 class Settings(BaseSettings):
     app_name: str = "Loan Application Agentic Workflow"
     # app_version: str = "1.0.0"
@@ -16,6 +16,18 @@ class Settings(BaseSettings):
     ollama_max_tokens: int = 2048
 
     mock_service_base_url: str = "http://localhost:8001"
+
+    @property
+    def workflow_database_url(self) -> str:
+        return URL.create(
+            drivername="postgresql",
+            username=self.database_user,
+            password=self.database_password,
+            host=self.database_host,
+            port=self.database_port,
+            database=self.database_name,
+            query={"options": "-csearch_path=workflow"},
+        ).render_as_string(hide_password=False)
 
     model_config = SettingsConfigDict(
         env_file=".env",
