@@ -16,6 +16,41 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+  mock-services:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock-services
+    container_name: loan-mock-services
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_HOST: postgres
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  workflow-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.workflow
+    container_name: loan-workflow-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_HOST: postgres
+      MOCK_SERVICE_BASE_URL: http://mock-services:8001
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-services:
+        condition: service_started
     
 volumes:
   postgres_data:

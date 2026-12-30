@@ -1,8 +1,16 @@
+import os
+
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker
 
-DATABASE_URL =(
-    "postgresql+psycopg://loan_user:loan_dev@localhost:5432/loan_workflow"
+DATABASE_URL = URL.create(
+    drivername="postgresql+psycopg",
+    username=os.getenv("DATABASE_USER", "loan_user"),
+    password=os.getenv("DATABASE_PASSWORD", "loan_dev"),
+    host=os.getenv("DATABASE_HOST", "localhost"),
+    port=int(os.getenv("DATABASE_PORT", "5432")),
+    database=os.getenv("DATABASE_NAME", "loan_workflow"),
 )
 
 engine = create_engine(
@@ -12,5 +20,6 @@ engine = create_engine(
 )
 
 SessionLocal = sessionmaker(
-    autoflush=False, 
-    bind=engine)
+    autoflush=False,
+    bind=engine,
+)

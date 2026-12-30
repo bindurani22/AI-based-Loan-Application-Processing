@@ -129,7 +129,7 @@ def build_workflow(checkpointer=None):
         lambda state: (
             "send_notification"
             if state["approval_details"]["approval_status"] == "APPROVED"
-            else "record_rejection_17"
+            else "record_rejection"
         ),
         {
             "send_notification": "send_notification_15",

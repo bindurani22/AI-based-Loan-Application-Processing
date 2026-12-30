@@ -47,10 +47,16 @@ def send_notification(state: LoanApplicationState) -> dict:
         }
 
     except httpx.HTTPStatusError as exc:
-        error_message = (
+        print("Notification HTTP status:", exc.response.status_code)
+        print("Notification response body:", exc.response.text)
+
+        return {
+        "workflow_status": "FAILED",
+        "error": (
             f"Notification Service returned HTTP "
-            f"{exc.response.status_code}."
-        )
+            f"{exc.response.status_code}: {exc.response.text}"
+        ),
+    }
 
     except httpx.RequestError:
         error_message = "Unable to connect to the Notification Service."
